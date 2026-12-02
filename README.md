@@ -93,9 +93,3 @@ GitHub repository: https://github.com/vikas-training/Student_Department_Manageme
 
 The project is published on `main` with these demonstration branches:
 `feature/backend-api`, `feature/client-ui`, and `docs/api-testing`.
-
-## Screenshots
-Capture real running-app screenshots for the dashboard, department list/form,
-student list/profile, and validation feedback after starting both projects.
-Save PNG files in the `screenshots/` folder for submission. See
-[`screenshots/README.md`](./screenshots/README.md) for the full checklist.
