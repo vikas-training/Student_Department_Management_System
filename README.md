@@ -88,8 +88,14 @@ cd backend && python manage.py test
 ```
 Import `postman/Student-Department-Management.postman_collection.json` into Postman. Set collection variable `baseUrl` to `http://127.0.0.1:8000`. Create a department first; use its returned ID when creating a student. The collection includes CRUD, filtering, dashboard, invalid percentage, inactive-department and protected-delete examples.
 
-## Git submission checklist
-The assignment also requires a repository URL and final commit ID. Those are account/repository-specific and cannot be fabricated by this ZIP generator. Initialize a Git repository, follow your instructor's required branch names/merge process, push it, then submit the actual URL and final main-branch commit ID in Lumen LMS.
+## Repository
+GitHub repository: https://github.com/vikas-training/Student_Department_Management_System
+
+The project is published on `main` with these demonstration branches:
+`feature/backend-api`, `feature/client-ui`, and `docs/api-testing`.
 
 ## Screenshots
-Capture real running-app screenshots for the dashboard, department list/form, student list/profile and validation feedback after starting both projects. The `screenshots/` folder contains a capture checklist; no fabricated screenshots are included.
+Capture real running-app screenshots for the dashboard, department list/form,
+student list/profile, and validation feedback after starting both projects.
+Save PNG files in the `screenshots/` folder for submission. See
+[`screenshots/README.md`](./screenshots/README.md) for the full checklist.
