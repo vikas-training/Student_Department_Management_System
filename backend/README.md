@@ -23,6 +23,14 @@ FLUSH PRIVILEGES;
 ```
 
 Do not use the MySQL administrator account for the Django application.
+On Windows, start the MySQL service from an elevated PowerShell window (the
+service name may differ):
+
+```powershell
+Start-Service MYSQL80
+```
+
+In an elevated Command Prompt, the equivalent is `net start MYSQL80`.
 
 ## Install and configure
 
@@ -32,6 +40,15 @@ From the repository root:
 cd backend
 python3.12 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+On Windows, use PowerShell from the repository root:
+
+```powershell
+cd backend
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
@@ -57,6 +74,19 @@ set -a
 . ./.env
 set +a
 ```
+
+In Windows PowerShell, from the `backend` directory, load the filled-in `.env`
+file into the current terminal before running Django commands:
+
+```powershell
+Get-Content .env | Where-Object { $_ -match '^\s*[^#]' } | ForEach-Object {
+    $name, $value = $_ -split '=', 2
+    Set-Item "Env:$name" $value
+}
+```
+
+Keep `.env` values unquoted. This project does not load `.env` automatically;
+repeat the loading command in each new terminal.
 
 Debug is enabled for local development so the browsable API can serve its
 static assets; set `DJANGO_DEBUG=false` in production.
