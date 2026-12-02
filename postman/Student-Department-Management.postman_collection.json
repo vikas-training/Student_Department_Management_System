@@ -1,0 +1,25 @@
+{
+  "info": {"name":"Student & Department Management API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json","description":"CRUD and business-rule examples. Run backend first; create department before student requests."},
+  "variable":[{"key":"baseUrl","value":"http://127.0.0.1:8000"},{"key":"departmentId","value":"1"},{"key":"studentId","value":"1"}],
+  "item":[
+    {"name":"Dashboard summary","request":{"method":"GET","url":"{{baseUrl}}/api/dashboard/summary/"}},
+    {"name":"Departments","item":[
+      {"name":"List/search","request":{"method":"GET","url":"{{baseUrl}}/api/departments/?search=SCI"}},
+      {"name":"Active departments","request":{"method":"GET","url":"{{baseUrl}}/api/departments/?is_active=true"}},
+      {"name":"Create department","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"department_name\":\"Science\",\"department_code\":\"SCI\",\"description\":\"Science faculty\",\"hod_name\":\"Dr Example\",\"email\":\"science@example.com\",\"contact_number\":\"0123456789\",\"established_date\":\"2000-01-01\",\"is_active\":true}"},"url":"{{baseUrl}}/api/departments/"}},
+      {"name":"Retrieve department","request":{"method":"GET","url":"{{baseUrl}}/api/departments/{{departmentId}}/"}},
+      {"name":"Students in department","request":{"method":"GET","url":"{{baseUrl}}/api/departments/{{departmentId}}/students/"}},
+      {"name":"Update department (PATCH)","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"hod_name\":\"Dr Updated\"}"},"url":"{{baseUrl}}/api/departments/{{departmentId}}/"}},
+      {"name":"Delete department (blocked if students linked)","request":{"method":"DELETE","url":"{{baseUrl}}/api/departments/{{departmentId}}/"}}
+    ]},
+    {"name":"Students","item":[
+      {"name":"List/search/filter","request":{"method":"GET","url":"{{baseUrl}}/api/students/?search=R001&status=Active&department={{departmentId}}"}},
+      {"name":"Create student","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"roll_number\":\"R001\",\"first_name\":\"Asha\",\"last_name\":\"Patel\",\"email\":\"asha@example.com\",\"phone_number\":\"9876543210\",\"date_of_birth\":\"2000-01-01\",\"gender\":\"Female\",\"address\":\"Mumbai\",\"admission_date\":\"2024-06-01\",\"course_name\":\"BSc\",\"percentage\":85.50,\"student_status\":\"Active\",\"department\":{{departmentId}}}"},"url":"{{baseUrl}}/api/students/"}},
+      {"name":"Invalid percentage (expect 400)","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"roll_number\":\"BAD101\",\"first_name\":\"Test\",\"last_name\":\"User\",\"email\":\"bad@example.com\",\"phone_number\":\"9876543210\",\"date_of_birth\":\"2000-01-01\",\"gender\":\"Other\",\"address\":\"Mumbai\",\"admission_date\":\"2024-06-01\",\"course_name\":\"BSc\",\"percentage\":101,\"student_status\":\"Active\",\"department\":{{departmentId}}}"},"url":"{{baseUrl}}/api/students/"}},
+      {"name":"Retrieve student","request":{"method":"GET","url":"{{baseUrl}}/api/students/{{studentId}}/"}},
+      {"name":"Replace student (PUT)","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"roll_number\":\"R001\",\"first_name\":\"Asha\",\"last_name\":\"Patel\",\"email\":\"asha@example.com\",\"phone_number\":\"9876543210\",\"date_of_birth\":\"2000-01-01\",\"gender\":\"Female\",\"address\":\"Mumbai\",\"admission_date\":\"2024-06-01\",\"course_name\":\"BSc\",\"percentage\":86,\"student_status\":\"Active\",\"department\":{{departmentId}}}"},"url":"{{baseUrl}}/api/students/{{studentId}}/"}},
+      {"name":"Partial update student (PATCH)","request":{"method":"PATCH","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"percentage\":90}"},"url":"{{baseUrl}}/api/students/{{studentId}}/"}},
+      {"name":"Delete student","request":{"method":"DELETE","url":"{{baseUrl}}/api/students/{{studentId}}/"}}
+    ]}
+  ]
+}
